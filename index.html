@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bike Share Toronto</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.1.2/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.1.2/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Loading stations…</div>
+</div>
+
+<div class="top-nav">
+  <button class="top-nav-btn" onclick="showPage('peak')">📊 Peak Hours</button>
+  <button class="top-nav-btn" id="heatmapNavBtn" onclick="toggleHeatmap()">🔥 Heatmap</button>
+</div>
+
+<div class="station-count" id="stationCount"></div>
+
+<div id="heatmap-panel">
+  <div class="hp-header" onclick="toggleHeatmapPanel()">
+    <div>
+      <span class="hp-title">Popular Stations</span>
+      <div class="hp-subtitle">7,083,639 trips · 304 days · 2025</div>
+    </div>
+    <button class="hp-chevron" aria-label="Toggle">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 9.5L7 5.5L11 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="hp-body" id="heatmap-panel-body"></div>
+</div>
+
+<button class="flip-btn" id="flipBtn" onclick="toggleView()">
+  <span class="flip-icon">🔄</span>
+  <span id="flipLabel">Show E-Bikes</span>
+</button>
+
+<!-- Peak Hours -->
+<div class="page-overlay" id="page-peak">
+  <div class="page-header">
+    <button class="page-back" onclick="closePage('peak')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Map</button>
+    <div class="page-title">Peak Hours</div>
+  </div>
+  <div class="page-body">
+    <div class="data-status" id="peak-data-status">Loading…</div>
+    <div class="peak-section">
+      <div class="peak-section-title">Average Rides by Hour</div>
+      <div class="peak-section-subtitle">Member vs Casual — select a day to filter</div>
+      <div class="dow-tabs" id="dowTabs"></div>
+      <div class="chart-container"><canvas id="peakChart"></canvas></div>
+      <div class="peak-legend">
+        <div class="peak-legend-item"><div class="peak-legend-dot" style="background:var(--member-color)"></div> Member</div>
+        <div class="peak-legend-item"><div class="peak-legend-dot" style="background:var(--casual-color)"></div> Casual</div>
+      </div>
+    </div>
+    <div class="peak-section">
+      <div class="peak-section-title">Average Rides by Day of Week</div>
+      <div class="peak-section-subtitle">Member vs Casual</div>
+      <div class="chart-container"><canvas id="dowChart"></canvas></div>
+      <div class="peak-legend">
+        <div class="peak-legend-item"><div class="peak-legend-dot" style="background:var(--member-color)"></div> Member</div>
+        <div class="peak-legend-item"><div class="peak-legend-dot" style="background:var(--casual-color)"></div> Casual</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="map"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
